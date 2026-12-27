@@ -388,7 +388,10 @@ Settings › Network and `kiri proxy` (`status`, `set`, `system`, `off`,
 | Linux `kiri.service` and Windows (WSL 2) | `/var/lib/kiri-daemon/.kiri/proxy.json` |
 
 Changes apply without a restart. At startup the daemon logs the file path, the
-active settings without credentials, and any validation errors.
+active settings without credentials, and any validation errors. Kiri's own
+BuildKit builder fetches base images through the same proxy as `docker pull`,
+whether or not it is passed to containers; a changed proxy reaches it at the
+next build.
 
 ## Builds
 
